@@ -1,0 +1,11 @@
+<-PYT:import requests
+<-PYT:requests.__name__
+->RET:'requests'
+<-PYT:requests.__path__
+->RET:['Fake value just to mark that it exists']
+<-PYT:requests.get('https://petstore.swagger.io/v2/swagger.json')
+->RET:Instance('Response', 'response1')
+<-PYT:response1.headers
+->RET:Instance('CaseInsensitiveDict(collections.abc.MutableMapping)', 'caseinsensitivedict1')
+<-PYT:caseinsensitivedict1.__getitem__('Content-Type')
+->RET:'text/html'

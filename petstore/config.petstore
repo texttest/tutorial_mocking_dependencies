@@ -11,3 +11,6 @@ import_config_file:capturemock_config
 discard_file:stderr
 
 home_operating_system:posix
+
+# Also run the shell version (petstore.sh) of the program
+extra_version:sh

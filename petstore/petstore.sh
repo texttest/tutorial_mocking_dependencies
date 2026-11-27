@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
 
 VERSION=`curl 'https://petstore.swagger.io/v2/swagger.json' | jq '.swagger'`
 echo $VERSION

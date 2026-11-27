@@ -7,6 +7,6 @@ def get_output(args):
     return p.communicate()[0].strip().decode('ascii')
 
 utc = get_output([ "date", "-u", "+%l:%M %p" ])
-print(f"UTC = {utc}")
-sweden =  get_output([ "date", "+%l:%M %p" ])
-print(f" SE = {sweden}")
+print(f"  UTC = {utc}")
+local = get_output([ "date", "+%l:%M %p" ])
+print(f"Local = {local}")

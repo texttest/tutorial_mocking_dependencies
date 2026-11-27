@@ -1,20 +1,52 @@
 # Current Time using System
 
-This python script uses the underlying system command 'date'. It only currently works on a unix system.
+This Python script calls the system command `date` twice and prints the time in UTC and in the machine's local
+time zone. It only works on Linux/macOS.
 
-Below are instructions for a demo of how to test this with TextTest and capturemock.
+Its output changes every minute, so it is hard to test. In this exercise you will use CaptureMock to record what
+`date` returns and replay it, so the test gives the same result whenever you run it.
 
-1. Go to directory in shell. Run current_time_system.py. Say what it does and look at the code briefly: we're just repackaging "date"
-2. texttest --new
-3. Fill in form. Enable CaptureMock checkbox. Locate program.
-4. Create test, run it, approve it. Point out that it fail a minute later. Point out that filtering isn't appropriate.
-5. Select root suite, Definition Files, right click, Create/Import. Choose capturemockrc. Add the contents
+## 1. Look at the program
 
-[command line]
-intercepts = date
+Run it a couple of times and read the code:
 
-Explain what this does: i.e. captures the behaviour of "date".
+    python current_time_system.py
 
-6. Run the test in record mode. Explain what has happened, look at the externalmocks file and explain the syntax.
-7. Run in replay mode, point out test is green when time is different.
+Note that all the program does is repackage the output of `date`.
 
+## 2. Create a test and see it fail
+
+Start TextTest from this folder:
+
+    texttest -a timesys -d .
+
+Create a test (for example called "Test"), run it and approve the result. Wait a minute and run it again: it fails,
+because the time has changed.
+
+You could use `run_dependent_text` to filter out the times, but then the test would no longer check anything
+useful. Instead you want to control what `date` returns.
+
+## 3. Tell CaptureMock to intercept `date`
+
+The config file already contains `import_config_file:capturemock_config`, which enables CaptureMock. Open the empty
+file `capturemockrc.timesys` (in the GUI: select the root suite, then the "Definition Files" tab) and add
+
+    [command line]
+    intercepts = date
+
+This tells CaptureMock to put a fake `date` on the PATH when the test runs, so it can record or replay what the
+real one does.
+
+## 4. Record
+
+Run the test in record mode. In the GUI, on the "Running" tab, set the CaptureMock option to "Record". From the
+command line, add `-rectraffic 1`. The test reports new results in `externalmocks`. Look at that file and work out
+the syntax: `<-CMD:` is the command the program ran, `->OUT:` is what came back. Then approve it.
+
+## 5. Replay
+
+Run the test again in the normal (replay) mode. It stays green even though the clock has moved on, because the
+program now gets the recorded output instead of running the real `date`.
+
+To check that replay is really happening, edit one of the times in `externalmocks.timesys` and rerun: the test
+should now show a difference in stdout. Change it back afterwards.

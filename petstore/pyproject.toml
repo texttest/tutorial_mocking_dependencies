@@ -1,0 +1,13 @@
+[project]
+name = "petstore"
+version = "0.1.0"
+description = "Exercise: test a program that calls a web service"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+    "capturemock>=2.11.0",
+]

@@ -5,4 +5,4 @@ Starting build on my_other_machine
 Waiting for remote builds...
 Build on localhost: SUCCEEDED!
 Build on my_other_machine: SUCCEEDED!
-(Refer to logs under logs/.build20150223160256 for more information.)
+(Refer to logs under logs/.build20261127114048 for more information.)

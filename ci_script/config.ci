@@ -12,21 +12,22 @@ home_operating_system:posix
 # Extra config files to use
 import_config_file:capturemock_config
 
-link_test_path:ssh
 link_test_path:repo
+# Fake ssh that runs the build locally: the sandbox is first on PATH
+link_test_path:ssh
 copy_test_path:source
 
 create_catalogues:true
 
-test_data_ignore:.hg
 test_data_ignore:.git
 
 [run_dependent_text]
 *:[0-9]{14}{REPLACE <timestamp>}
 *:{INTERNAL writedir}{REPLACE <sandbox>}
 
-[unordered_text]
-stdout:Build on
-
 [collate_file]
 *:logs/.build*/*
+
+# The two builds run in parallel, so they can finish in either order
+[unordered_text]
+stdout:Build on

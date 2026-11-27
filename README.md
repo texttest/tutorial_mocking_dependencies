@@ -35,3 +35,4 @@ If you skip this, recording seems to work but replaying silently doesn't: the pr
 
 * Current Time - current_time_system (Linux/macOS only, as it uses the unix `date` command)
 * Pet Store - petstore (needs internet access the first time, to record the mocks)
+* CI Script - ci_script (Linux/macOS only, needs git and a C compiler; the hardest one)

@@ -5,4 +5,4 @@ Starting build on my_other_machine
 Waiting for remote builds...
 Build on localhost: FAILED!
 Build on my_other_machine: FAILED!
-(Refer to logs under logs/.build20150223153224 for more information.)
+(Refer to logs under logs/.build20261127114101 for more information.)

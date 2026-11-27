@@ -3,6 +3,11 @@
 import os, sys, time, subprocess
 from smtplib import SMTP
 
+# Where to send the "build broken" emails
+MAIL_SERVER = "localhost"
+MAIL_PORT = 8025
+
+
 class Builder:
     def __init__(self):
         logName = ".build" + time.strftime("%Y%m%d%H%M%S", time.localtime())
@@ -10,15 +15,17 @@ class Builder:
         if not os.path.isdir(self.logDir):
             os.makedirs(self.logDir)
         self.childProcesses = []
-        
+
     def run(self):
         if not os.path.isdir("source"):
             return sys.stderr.write("No source directory found, not building\n")
 
         print("Updating source ...")
+        sys.stdout.flush()
         updateLog = os.path.join(self.logDir, "src_update")
-        cmdArgs = [ "git", "pull", "-u", "../repo" ]
-        subprocess.call(cmdArgs, stdout=open(updateLog, "w"), stderr=subprocess.STDOUT, cwd="source")
+        cmdArgs = [ "git", "pull", "--ff-only", "../repo" ]
+        with open(updateLog, "w") as logFile:
+            subprocess.call(cmdArgs, stdout=logFile, stderr=subprocess.STDOUT, cwd="source")
 
         if self.shouldBuild(updateLog):
             print("Updated files found, starting build ...")
@@ -28,9 +35,10 @@ class Builder:
         print("(Refer to logs under", self.logDir, "for more information.)")
 
     def shouldBuild(self, updateLog):
-        for line in open(updateLog):
-            if "updated" in line:
-                return True
+        with open(updateLog) as logFile:
+            for line in logFile:
+                if "Fast-forward" in line:
+                    return True
         return False
 
     def buildAll(self):
@@ -48,7 +56,7 @@ class Builder:
                     runningProcesses.append((proc, logFile))
             time.sleep(0.5)
             self.childProcesses = runningProcesses
-        
+
     def buildOn(self, machine):
         logFile = os.path.join(self.logDir, "log." + machine)
         codePath = os.path.abspath("source")
@@ -63,25 +71,27 @@ class Builder:
             proc = subprocess.Popen(cmdArgs, stdout=open(logFile, "w"), stderr=subprocess.STDOUT)
             self.childProcesses.append((proc, logFile))
         except OSError as e:
-            open(logFile, "w").write("Compiler could not be run\n" + str(e) + "\n")
+            with open(logFile, "w") as f:
+                f.write("Compiler could not be run\n" + str(e) + "\n")
             self.checkBuild(logFile, 1)
-    
+
     def checkBuild(self, logFile, retcode):
         if retcode > 0:
-            resultString = " FAILED!"   
-            errMsg = open(logFile).read()
+            resultString = " FAILED!"
+            with open(logFile) as f:
+                errMsg = f.read()
             subject = "The build is broken - please check!"
             body = "Short information about the errors in log file \n'" + logFile + "' : \n\n => " + errMsg
             self.sendMail(subject, body)
         else:
             resultString = " SUCCEEDED!"
- 
+
         print("Build on " + logFile.split(".")[-1] + ":" + resultString)
         sys.stdout.flush()
-   
+
     def sendMail(self, subject, body):
         smtp = SMTP()
-        smtp.connect("localhost")
+        smtp.connect(MAIL_SERVER, MAIL_PORT)
         fromAddr = os.getenv("USER") + "@localhost"
         toAddr = os.getenv("USER")
         mailContents = "From: " + fromAddr + "\nTo: " + toAddr + "\n" + \
@@ -93,4 +103,3 @@ class Builder:
 if __name__ == "__main__":
     program = Builder()
     program.run()
-    

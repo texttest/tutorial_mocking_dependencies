@@ -1,3 +1,6 @@
 Running remotely on my_other_machine
-/users/geoff/.texttest/tmp/ci.23Feb160253.19719/ci/BuildFails/source/main.c: In function 'main':
-/users/geoff/.texttest/tmp/ci.23Feb160253.19719/ci/BuildFails/source/main.c:7: error: expected ';' before 'return'
+/home/student/.texttest/tmp/ci.27Nov114101.69918/ci/BuildFails/source/main.c:6:28: error: expected ';' after expression
+    6 |   printf("Hello world!!\n")
+      |                            ^
+      |                            ;
+1 error generated.

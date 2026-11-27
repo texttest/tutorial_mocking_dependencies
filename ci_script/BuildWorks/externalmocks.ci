@@ -1,9 +1,8 @@
-<-CMD:cd /users/geoff/.texttest/tmp/ci.23Feb152902.17164/ci/BuildWorks/source; git pull -u ../repo
+<-CMD:cd /home/student/.texttest/tmp/ci.27Nov114004.69704/ci/BuildWorks/source; git pull --ff-only ../repo
 ->FIL:source
-->OUT:pulling from ../repo
-searching for changes
-adding changesets
-adding manifests
-adding file changes
-added 1 changesets with 1 changes to 1 files
-1 files updated, 0 files merged, 0 files removed, 0 files unresolved
+->OUT:Updating da2ef56..c788bb1
+Fast-forward
+ main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+->ERR:From ../repo
+ * branch            HEAD       -> FETCH_HEAD

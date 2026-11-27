@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+# Fake ssh: pretends to run the command on the given machine, but runs it locally
 import sys, subprocess
 machine = sys.argv[1]
 print("Running remotely on", machine)

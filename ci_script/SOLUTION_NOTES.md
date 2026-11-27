@@ -1,7 +1,7 @@
 # Notes on the sample solution
 
 To run these tests, first create the git repositories with `python setup_repos.py` (the script needs a `source`
-directory to exist), then run `texttest -a ci -d .` as usual. git and smtplib are replayed from the recorded mocks, so
+directory to exist), then run `python build_and_run.py` as usual. git and smtplib are replayed from the recorded mocks, so
 you don't need the mail server, and the state of `repo` doesn't matter.
 
 ## The compiler messages are platform-specific

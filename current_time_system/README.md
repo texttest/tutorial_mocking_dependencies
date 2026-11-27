@@ -18,9 +18,10 @@ Note that all the program does is repackage the output of `date`.
 
 Start TextTest from this folder:
 
-    texttest -a timesys -d .
+    python build_and_run.py
 
-Create a test (for example called "Test"), run it and approve the result. Wait a minute and run it again: it fails,
+There are no tests yet, so TextTest says "no tests matching the selection criteria found". Create a test called "Test": make a directory `Test` in this folder and add the
+line `Test` to `testsuite.timesys` (or use "Add Test" in the GUI). Run it again and approve the result. Wait a minute and run it again: it fails,
 because the time has changed.
 
 You could use `run_dependent_text` to filter out the times, but then the test would no longer check anything
@@ -29,7 +30,7 @@ useful. Instead you want to control what `date` returns.
 ## 3. Tell CaptureMock to intercept `date`
 
 The config file already contains `import_config_file:capturemock_config`, which enables CaptureMock. Open the empty
-file `capturemockrc.timesys` (in the GUI: select the root suite, then the "Definition Files" tab) and add
+file `capturemockrc.timesys` in an editor and add
 
     [command line]
     intercepts = date
@@ -39,13 +40,13 @@ real one does.
 
 ## 4. Record
 
-Run the test in record mode. In the GUI, on the "Running" tab, set the CaptureMock option to "Record". From the
-command line, add `-rectraffic 1`. The test reports new results in `externalmocks`. Look at that file and work out
+Run the test in record mode with `python build_and_run.py -rectraffic 1` (in the GUI: on the "Running" tab, set
+the CaptureMock option to "Record"). The test reports new results in `externalmocks`. Look at that file and work out
 the syntax: `<-CMD:` is the command the program ran, `->OUT:` is what came back. Then approve it.
 
 ## 5. Replay
 
-Run the test again in the normal (replay) mode. It stays green even though the clock has moved on, because the
+Run the test again in the normal (replay) mode, with plain `python build_and_run.py`. It stays green even though the clock has moved on, because the
 program now gets the recorded output instead of running the real `date`.
 
 To check that replay is really happening, edit one of the times in `externalmocks.timesys` and rerun: the test

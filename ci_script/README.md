@@ -21,9 +21,7 @@ This is the hardest exercise in the tutorial, particularly the later steps.
 * Linux or macOS
 * `git`
 * a C compiler you can run as `gcc` (on macOS, install the Xcode command line tools with `xcode-select --install`)
-* the setup from the top-level README, plus the Python package `aiosmtpd`, a small mail server for testing:
-
-      pip install aiosmtpd
+* uv, as for the other exercises. `python build_and_run.py` also installs `aiosmtpd`, a small mail server for testing.
 
 ## 1. Set up the git repositories
 
@@ -44,7 +42,7 @@ that it created a timestamped directory under `logs`, containing a file showing 
 
 ## 3. Write a test for this behaviour
 
-Start TextTest with `texttest -a ci -d .` and create a test for when there are no changes. The script updates
+Start TextTest with `python build_and_run.py` and create a test for when there are no changes. The script updates
 `source` from `repo`, so you'll need to add both as test data, as you did in part 1 of the tutorial. `repo` can be
 linked with `link_test_path` because we don't expect the script to change it. `source` must be copied with
 `copy_test_path`, so each test run gets its own copy to update.
@@ -80,7 +78,7 @@ You now have a solid test for the case where there are no changes in git!
 First, investigate what the script does in this case outside TextTest, so you understand what you're testing. In a
 second terminal, start a mail server that just prints each email it receives:
 
-    python -m aiosmtpd -n
+    uv run python -m aiosmtpd -n
 
 Then trigger a change: edit `repo/main.c`, commit it with
 
@@ -113,8 +111,8 @@ Fix this by intercepting the `smtplib` module in a `[python]` section of `captur
 in the pet store exercise.
 
 You want to record the email sending now, but you don't want to have to set up the git repositories and record the
-git interactions again. So this time, with the mail server running, choose "Mixed Mode" for CaptureMock on the
-Running tab (or use `-rectraffic 2` from the command line). Mixed Mode replays what you have already recorded and
+git interactions again. So this time, with the mail server running, run with `python build_and_run.py -rectraffic 2` to use
+CaptureMock's "Mixed Mode" (it's on the Running tab in the GUI). Mixed Mode replays what you have already recorded and
 records what you haven't. Check the recorded emails look right. From now on the tests no longer need the mail server.
 
 ## 8. Simulate the remote build

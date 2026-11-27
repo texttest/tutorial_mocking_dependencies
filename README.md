@@ -1,35 +1,20 @@
 # TextTest Tutorial - Mocking Dependencies
 
 ## Instructions
-Prerequisites - do the TextTest tutorial part 1 before this one.
+Prerequisites - do the TextTest tutorial part 1 before this one, and install [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 Do the exercises in the order below. Look at the branch 'with_tests' for sample solutions.
 
-For each exercise, change directory into the subfolder and start texttest there, for example
+For each exercise, change directory into the subfolder and run TextTest there with the script provided, for example
 
     cd current_time_system
-    texttest -a timesys -d .
+    python build_and_run.py
+
+The script uses uv to install everything the exercise needs (TextTest, [CaptureMock](https://www.texttest.org/index.php?page=capturemock) and the program's own dependencies), checks the setup, and starts the TextTest console. When a test fails, the console asks whether to view the differences or approve them. Any arguments you give the script are passed on to TextTest, for example `-rectraffic 1` to record with CaptureMock, or `-t <test name>` to run just one test.
 
 An initial texttest config file is provided, so you don't need to create one with "texttest --new". The basic idea is to test the program given as 'executable'. Your tests should cover all the main functionality of the program and pass reliably. Each exercise folder has a README with step-by-step instructions.
 
-## Setup: CaptureMock must be visible to the program under test
-
-These exercises use [CaptureMock](https://www.texttest.org/index.php?page=capturemock), a separate package that TextTest does not install for you. Both TextTest and the program under test need it:
-
-* TextTest needs it to enable the CaptureMock features. Without it, every test comes back "not compared".
-* TextTest runs the Python programs here with the `python` it finds on your PATH (`py -3` on Windows). **That Python needs both `capturemock` and `requests` installed.** When CaptureMock replays Python calls, it runs inside the program's own process, so the program's Python has to be able to import it.
-
-If you installed TextTest in its own isolated environment (for example with `pipx` or `uv tool install`), installing capturemock there (e.g. `uv tool install texttest --with capturemock`) only covers the first point: your normal `python` still can't see it. The simplest setup that covers both is a virtual environment for this tutorial:
-
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install texttest capturemock requests
-
-Check it with:
-
-    python -c "import capturemock, requests; print('ok')"
-
-If you skip this, recording seems to work but replaying silently doesn't: the program talks to the real dependency again, and TextTest reports "missing results for pythonmocks". Don't approve that result, because approving it deletes your recorded mocks.
+If you'd rather use the TextTest GUI from part 1, start it in the exercise folder with `texttest -a <app> -d .`. Your TextTest installation needs capturemock installed alongside it; the config file already makes the program under test run in the exercise's uv environment.
 
 ## Exercises
 

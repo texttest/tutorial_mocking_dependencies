@@ -1,6 +1,10 @@
 # Full path to the System Under Test (or Java Main Class name)
 executable:${TEXTTEST_ROOT}/current_time_system.py
 
+# Run the program in this folder's uv environment (see pyproject.toml), which has
+# CaptureMock and the program's own dependencies installed
+interpreter:uv run --quiet --project ${TEXTTEST_ROOT}
+
 # Naming scheme to use for files for stdin,stdout and stderr
 filename_convention_scheme:standard
 

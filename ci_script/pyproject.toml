@@ -1,0 +1,12 @@
+[project]
+name = "ci-script"
+version = "0.1.0"
+description = "Exercise: test a continuous integration script"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "aiosmtpd>=1.4",
+    "capturemock>=2.11.0",
+]
